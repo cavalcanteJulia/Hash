@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Resumo de Algoritmos Hash: MD5, SHA‑1, SHA‑256 e SHA‑512</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f4f9;
+      color: #333;
+    }
+
+    h1 {
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 5px;
+      margin-top: 40px;
+    }
+
+    h2 {
+      color: #34495e;
+      margin-top: 25px;
+    }
+
+    p, li {
+      font-size: 1rem;
+    }
+
+    ol, ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      background-color: #eaeaea;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    a {
+      color: #2980b9;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    body > * {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>1. MD5 (Message‑Digest Algorithm 5)</h1>
+  <h2>Como funciona?</h2>
+  <p>
+    O MD5 transforma uma mensagem de qualquer tamanho em um hash de 128 bits (16 bytes), normalmente representado por 32 caracteres hexadecimais.
+    O processo envolve:
+    <ol>
+      <li><strong>Preenchimento (padding):</strong> adiciona-se um bit ‘1’, seguido de zeros até que o tamanho esteja 64 bits abaixo de um múltiplo de 512. Depois, anexa-se o tamanho original em 64 bits.</li>
+      <li><strong>Inicialização:</strong> quatro buffers de 32 bits (A, B, C, D) são inicializados com valores fixos.</li>
+      <li><strong>Processamento:</strong> a mensagem é dividida em blocos de 512 bits e processada em quatro rodadas de 16 operações (total de 64), usando funções não-lineares, adições modulares e rotações de bits.</li>
+      <li><strong>Geração do hash:</strong> ao final, os valores de A, B, C e D são concatenados para produzir o hash de 128 bits.</li>
+    </ol>
+  </p>
+  <h2>Status de segurança</h2>
+  <p>
+    O MD5 é considerado obsoleto e inseguro por ser vulnerável a ataques de colisão. 
+    Uma <strong>colisão de hash</strong> ocorre quando duas mensagens diferentes produzem o mesmo valor de hash — comprometendo a integridade e a autenticidade da informação.
+    Ataques práticos contra MD5 foram demonstrados publicamente desde 2004, tornando-o inadequado para aplicações como assinaturas digitais, certificados e verificação de integridade.
+  </p>
+
+  <h1>2. SHA‑1 (Secure Hash Algorithm 1)</h1>
+  <h2>Como funciona?</h2>
+  <p>
+    O SHA‑1 gera um hash de 160 bits (20 bytes). Ele processa a entrada em blocos de 512 bits, executando 80 rodadas de operações lógicas, misturando os dados com funções de bitwise e constantes fixas.
+  </p>
+  <h2>Status de segurança</h2>
+  <p>
+    O SHA‑1 também é considerado inseguro. Desde 2005, ataques teóricos mostraram fraquezas, e em 2017, o primeiro ataque prático de colisão foi demonstrado pela Google (ataque <em>SHAttered</em>).
+    A partir de 2011, o NIST recomendou a descontinuação do SHA‑1 em favor do SHA‑2. Desde 2017, navegadores e sistemas de certificação também o abandonaram.
+  </p>
+
+  <h1>3. SHA‑256 e SHA‑512 (família SHA‑2)</h1>
+  <h2>Como funcionam?</h2>
+  <p>
+    Ambos pertencem à família SHA‑2 e funcionam com o mesmo princípio básico:
+    <ul>
+      <li><strong>SHA‑256</strong> usa blocos de 512 bits, 64 rodadas, e gera um hash de 256 bits.</li>
+      <li><strong>SHA‑512</strong> usa blocos de 1024 bits, 80 rodadas, e gera um hash de 512 bits.</li>
+    </ul>
+    <ul> principal diferença técnica está no tamanho das palavras de processamento: 32 bits para SHA‑256 e 64 bits para SHA‑512, o que impacta desempenho e segurança.</ul>
+  </p>
+  <h2>Relevância Atual</h2>
+<p>
+  SHA‑256 e SHA‑512 são amplamente recomendados e utilizados atualmente devido à sua forte segurança criptográfica, alta resistência a colisões e desempenho eficiente em sistemas modernos. Ao contrário do MD5 e do SHA‑1, até hoje <strong>não há ataques práticos conhecidos</strong> capazes de comprometer sua integridade.
+</p>
+<p>
+  Esses algoritmos são considerados confiáveis pelo NIST e outras autoridades em segurança da informação, sendo parte dos padrões de segurança utilizados em diversos setores, inclusive financeiros, governamentais e de tecnologia.
+</p>
+<h3>Exemplos de Aplicações</h3>
+<ul>
+  <li>
+    <strong>Assinaturas digitais:</strong> SHA‑256 e SHA‑512 são usados para gerar o resumo (hash) de documentos antes de serem assinados digitalmente. Isso garante que qualquer alteração no conteúdo invalide a assinatura. Protocolos como <code>RSA</code>, <code>DSA</code> e <code>ECDSA</code> utilizam SHA‑2 como base.
+  </li>
+  <li>
+    <strong>Blockchain:</strong> O <strong>Bitcoin</strong> utiliza SHA‑256 para:
+    <ul>
+      <li>Minerar blocos (prova de trabalho);</li>
+      <li>Gerar endereços de carteira;</li>
+      <li>Proteger transações.</li>
+    </ul>
+    Outras criptomoedas, como Litecoin e Ethereum (em versões antigas), também fazem uso de algoritmos da família SHA‑2.
+  </li>
+  <li>
+    <strong>Verificação de integridade:</strong> SHA‑256 é amplamente usado para gerar checksums de arquivos, garantindo que não foram corrompidos ou adulterados durante transferências.
+  </li>
+  <li>
+    <strong>Armazenamento seguro de senhas:</strong> Em conjunto com técnicas como <code>salting</code> e <code>HMAC</code>, o SHA‑256 ajuda a proteger senhas em bancos de dados.
+  </li>
+</ul>
+
+</body>
+</html>
